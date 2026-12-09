@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f8f7">
+<meta name="description" content="MedAlerta: organiza tus medicamentos, registra tus tomas y consulta tu historial.">
+<title>MedAlerta · Demo interactiva</title>
+<style>
+:root{--ink:#19343b;--muted:#688087;--green:#16866d;--mint:#e7f4ef;--line:#dfebe8;--paper:#fff;--bg:#f4f8f7;--coral:#e08b68;--shadow:0 14px 40px #19343b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
+.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:#153b3b;color:white;padding:28px 18px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px;padding:0 10px}.brand-icon{width:42px;height:42px;border-radius:14px;background:#d9f1e8;color:#147c64;display:grid;place-items:center;font-size:22px}.brand strong{font-size:20px;letter-spacing:-.4px}.brand small{display:block;color:#abd0c6;font-size:12px}.nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#c0d8d1;text-align:left;padding:12px 14px;border-radius:12px;font-weight:600}.nav button:hover,.nav button.active{background:#ffffff17;color:#fff}.side-note{margin-top:auto;border:1px solid #ffffff28;border-radius:14px;padding:14px;color:#c4ddd6;font-size:12px}.side-note b{color:white;display:block;margin-bottom:4px}
+main{padding:32px clamp(20px,5vw,64px);max-width:1440px;width:100%;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-size:11px;font-weight:800}.top h1{margin:3px 0 0;font-size:clamp(25px,3vw,34px);letter-spacing:-1.1px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#d9f1e8;color:#147c64;font-weight:800}
+.notice{display:flex;gap:12px;background:#eff8f4;border:1px solid #d5eae1;border-radius:15px;padding:13px 16px;margin-bottom:24px;color:#43685f;font-size:13px}.notice b{color:#1e574a}.notice .dot{font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.9fr);gap:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.card h2{font-size:17px;margin:0;letter-spacing:-.35px}.sub{font-size:13px;color:var(--muted);margin:3px 0 0}
+.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--green);color:#fff;font-weight:700;box-shadow:0 5px 14px #16866d25}.btn:hover{background:#106f5a}.btn.secondary{background:#edf5f2;color:#277260;box-shadow:none}.btn.text{background:transparent;color:var(--green);box-shadow:none;padding:7px}.btn.small{padding:7px 10px;font-size:12px}
+.med-list{display:grid;gap:11px}.med{border:1px solid var(--line);border-radius:14px;padding:15px;display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:13px}.pill{width:43px;height:43px;border-radius:13px;background:#f2f6ee;display:grid;place-items:center;font-size:21px}.med h3{font-size:15px;margin:0}.med p{font-size:12px;color:var(--muted);margin:3px 0 0}.med-actions{display:flex;align-items:center;gap:8px}.time{font-variant-numeric:tabular-nums;font-weight:750;color:#315e58}.empty{border:1px dashed var(--line);border-radius:14px;padding:32px 18px;text-align:center;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#f7faf9;border-radius:14px;padding:16px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:27px;letter-spacing:-1px}.progress{height:8px;background:#e9f0ee;border-radius:10px;margin:15px 0 8px;overflow:hidden}.progress i{height:100%;display:block;background:var(--green);border-radius:10px;transition:width .25s}.timeline{display:grid;gap:11px;margin-top:20px}.event{display:flex;align-items:flex-start;gap:11px;font-size:12px}.event-dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:5px}.event strong{display:block;font-size:13px}.event span{color:var(--muted)}
+.section{display:none}.section.visible{display:block}.tabs{display:flex;gap:8px;flex-wrap:wrap}.history-list{display:grid;gap:10px}.history-row{display:grid;grid-template-columns:48px 1fr auto;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:13px}.history-date{font-size:11px;text-align:center;color:var(--muted)}.history-date b{display:block;color:var(--ink);font-size:16px}.badge{border-radius:99px;padding:5px 9px;font-size:11px;font-weight:700;background:var(--mint);color:#277260}.badge.pending{background:#fff1e8;color:#9f5b3e}
+.form{display:grid;gap:14px;max-width:550px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 6px}.field input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none;background:#fbfdfc;color:var(--ink)}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #16866d18}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-actions{display:flex;gap:8px;margin-top:4px}
+.patient{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}.patient .avatar{flex:none}.patient-info{flex:1}.patient-info b{display:block}.patient-info span{font-size:12px;color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:#183f3b;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);transition:.25s;pointer-events:none;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{color:var(--muted);font-size:11px;padding:24px 0 6px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{padding:12px 16px;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.side-note{display:none}.brand{padding:0}.brand-icon{width:36px;height:36px}.brand strong{font-size:17px}.nav{display:flex;gap:2px}.nav button{font-size:12px;padding:9px}.grid{grid-template-columns:1fr}.top{margin:20px 0 25px}main{padding-top:15px}}
+@media(max-width:520px){.nav button{font-size:0;padding:10px}.nav button::first-letter{font-size:16px}.brand small{font-size:10px}.card{padding:16px}.med{grid-template-columns:40px 1fr}.med-actions{grid-column:2;justify-content:flex-start}.metrics{gap:8px}.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand"><div class="brand-icon">✚</div><div><strong>MedAlerta</strong><small>Tu rutina, bajo control</small></div></div>
+<nav class="nav" aria-label="Navegación">
+<button class="active" data-page="inicio">⌂ &nbsp; Inicio</button>
+<button data-page="medicamentos">▣ &nbsp; Medicamentos</button>
+<button data-page="historial">◷ &nbsp; Historial</button>
+<button data-page="cuidador">♡ &nbsp; Cuidador</button>
+</nav>
+<div class="side-note"><b>Modo de demostración</b>Los cambios se guardan en este navegador y usan información de ejemplo.</div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">MedAlerta · demo interactiva</div><h1 id="pageTitle">Hola, Alex 👋</h1></div><div class="avatar">AR</div></header>
+<div class="notice"><span class="dot">✦</span><div><b>Estás explorando una demo con datos de ejemplo.</b><br>Prueba registrar tomas, agregar medicamentos y revisar el historial.</div></div>
+
+<section id="page-inicio" class="section visible">
+<div class="grid">
+<div class="card"><div class="card-head"><div><h2>Medicamentos de hoy</h2><p class="sub" id="todayLabel"></p></div><button class="btn small" onclick="openAdd()">＋ Agregar</button></div><div class="med-list" id="todayMeds"></div></div>
+<div class="card"><div class="card-head"><div><h2>Resumen del día</h2><p class="sub">Tu seguimiento de hoy</p></div><span>✦</span></div><div class="metrics"><div class="metric"><span>Programados</span><strong id="totalMetric">0</strong></div><div class="metric"><span>Registrados</span><strong id="doneMetric">0</strong></div></div><div class="progress"><i id="progressBar"></i></div><p class="sub" id="progressText"></p><div class="timeline" id="recentEvents"></div></div>
+</div>
+</section>
+
+<section id="page-medicamentos" class="section"><div class="card"><div class="card-head"><div><h2>Mis medicamentos</h2><p class="sub">Organiza tus horarios y registra cada toma.</p></div><button class="btn" onclick="openAdd()">＋ Agregar medicamento</button></div><div class="med-list" id="allMeds"></div></div></section>
+
+<section id="page-historial" class="section"><div class="card"><div class="card-head"><div><h2>Historial de tomas</h2><p class="sub">Registro de actividad de la demo.</p></div><button class="btn secondary small" onclick="resetDemo()">Reiniciar demo</button></div><div class="history-list" id="historyList"></div></div></section>
+
+<section id="page-cuidador" class="section"><div class="grid">
+<div class="card"><div class="card-head"><div><h2>Personas a mi cuidado</h2><p class="sub">Vista de seguimiento para cuidadores.</p></div><button class="btn small" onclick="toast('Paciente de ejemplo agregado')">＋ Agregar</button></div>
+<div class="patient"><div class="avatar">AR</div><div class="patient-info"><b>Alex Ríos</b><span>Seguimiento de medicamentos</span></div><span class="badge" id="careBadge">Al día</span></div>
+<div class="patient"><div class="avatar" style="background:#fff0e7;color:#a75f3d">MR</div><div class="patient-info"><b>María Ríos</b><span>Paciente de muestra · 2 medicamentos</span></div><button class="btn secondary small" onclick="toast('Vista de seguimiento de María')">Ver</button></div>
+</div>
+<div class="card"><div class="card-head"><div><h2>Seguimiento de hoy</h2><p class="sub">Tomas registradas en la demo.</p></div></div><div class="metrics"><div class="metric"><span>Completadas</span><strong id="careDone">0</strong></div><div class="metric"><span>Pendientes</span><strong id="carePending">0</strong></div></div><div class="timeline" id="careTimeline"></div></div>
+</div></section>
+
+<section id="page-agregar" class="section"><div class="card"><div class="card-head"><div><h2 id="formTitle">Agregar medicamento</h2><p class="sub">Completa los datos para añadirlo a tu agenda.</p></div></div><form class="form" id="medicineForm">
+<div class="field"><label for="medName">Nombre</label><input id="medName" required placeholder="Ej. Vitamina D"></div>
+<div class="form-row"><div class="field"><label for="medDose">Dosis</label><input id="medDose" required placeholder="Ej. 1 tableta"></div><div class="field"><label for="medTime">Hora</label><input id="medTime" required type="time" value="20:00"></div></div>
+<div class="field"><label for="medNote">Nota (opcional)</label><input id="medNote" placeholder="Ej. Después de comer"></div>
+<div class="form-actions"><button class="btn" type="submit">Guardar medicamento</button><button class="btn secondary" type="button" onclick="go('medicamentos')">Cancelar</button></div></form></div></section>
+<footer>MedAlerta es un proyecto académico para apoyar la organización de medicamentos. La demo no envía notificaciones ni reemplaza indicaciones médicas.</footer>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const seedMeds=[
+{id:1,name:"Vitamina D",dose:"1 cápsula",time:"08:00",note:"Después del desayuno"},
+{id:2,name:"Losartán",dose:"50 mg",time:"13:00",note:""},
+{id:3,name:"Omega 3",dose:"1 cápsula",time:"20:00",note:"Con la cena"}
+];
+const seedLogs=[{id:101,medId:1,name:"Vitamina D",dose:"1 cápsula",at:new Date(Date.now()-86400000).toISOString()}];
+let meds=JSON.parse(localStorage.getItem("medalerta.meds")||"null")||seedMeds;
+let logs=JSON.parse(localStorage.getItem("medalerta.logs")||"null")||seedLogs;
+function save(){localStorage.setItem("medalerta.meds",JSON.stringify(meds));localStorage.setItem("medalerta.logs",JSON.stringify(logs))}
+function todayLogs(){const today=new Date().toDateString();return logs.filter(x=>new Date(x.at).toDateString()===today)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(page){document.querySelectorAll(".section").forEach(x=>x.classList.remove("visible"));document.getElementById("page-"+page).classList.add("visible");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));document.getElementById("pageTitle").textContent=({inicio:"Hola, Alex 👋",medicamentos:"Mis medicamentos",historial:"Historial de tomas",cuidador:"Panel de cuidador",agregar:"Agregar medicamento"})[page];render();window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+function openAdd(){document.getElementById("medicineForm").reset();document.getElementById("medTime").value="20:00";go("agregar")}
+function renderMed(m){const done=todayLogs().some(x=>x.medId===m.id);return '<article class="med"><div class="pill">💊</div><div><h3>'+esc(m.name)+'</h3><p>'+esc(m.dose)+(m.note?' · '+esc(m.note):'')+'</p></div><div class="med-actions"><span class="time">'+esc(m.time)+'</span><button class="btn small '+(done?'secondary':'')+'" onclick="markTaken('+m.id+')" '+(done?'disabled':'')+'>'+(done?'✓ Registrada':'Registrar toma')+'</button></div></article>'}
+function render(){const d=new Date();document.getElementById("todayLabel").textContent=d.toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});const today=todayLogs();document.getElementById("todayMeds").innerHTML=meds.length?meds.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(renderMed).join(""):'<div class="empty">Aún no tienes medicamentos. Agrega uno para comenzar.</div>';document.getElementById("allMeds").innerHTML=meds.length?meds.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(renderMed).join(""):'<div class="empty">Aún no tienes medicamentos. Agrega uno para comenzar.</div>';document.getElementById("totalMetric").textContent=meds.length;document.getElementById("doneMetric").textContent=today.length;let pct=meds.length?Math.min(100,Math.round(today.length/meds.length*100)):0;document.getElementById("progressBar").style.width=pct+"%";document.getElementById("progressText").textContent=pct+"% de las tomas registradas";const recent=today.slice().sort((a,b)=>b.at.localeCompare(a.at)).slice(0,4);document.getElementById("recentEvents").innerHTML=recent.length?recent.map(x=>'<div class="event"><i class="event-dot"></i><div><strong>'+esc(x.name)+' registrada</strong><span>'+new Date(x.at).toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"})+'</span></div></div>').join(""):'<div class="event"><i class="event-dot" style="background:#bed4ce"></i><div><strong>Tu actividad aparecerá aquí</strong><span>Registra una toma para verla</span></div></div>';const hist=logs.slice().sort((a,b)=>b.at.localeCompare(a.at));document.getElementById("historyList").innerHTML=hist.length?hist.map(x=>{let dt=new Date(x.at);return '<div class="history-row"><div class="history-date"><b>'+dt.getDate()+'</b>'+dt.toLocaleDateString("es-CO",{month:"short"})+'</div><div><strong>'+esc(x.name)+'</strong><div class="sub">'+esc(x.dose)+' · '+dt.toLocaleDateString("es-CO",{weekday:"short"})+'</div></div><span class="badge">Registrada</span></div>'}).join(""):'<div class="empty">Todavía no hay tomas en el historial.</div>';const pend=Math.max(meds.length-today.length,0);document.getElementById("careDone").textContent=today.length;document.getElementById("carePending").textContent=pend;document.getElementById("careBadge").textContent=pend?"Pendiente":"Al día";document.getElementById("careBadge").className="badge"+(pend?" pending":"");document.getElementById("careTimeline").innerHTML=meds.length?meds.slice().sort((a,b)=>a.time.localeCompare(b.time)).map(m=>{let done=today.some(x=>x.medId===m.id);return '<div class="event"><i class="event-dot" style="background:'+(done?'#16866d':'#e1a16f')+'"></i><div><strong>'+esc(m.name)+' · '+(done?'registrada':'pendiente')+'</strong><span>'+esc(m.time)+' · '+esc(m.dose)+'</span></div></div>'}).join(""):'<p class="sub">No hay medicamentos programados.</p>'}
+function markTaken(id){const m=meds.find(x=>x.id===id);if(!m)return;if(todayLogs().some(x=>x.medId===id)){toast("Esta toma ya está registrada");return}logs.push({id:Date.now(),medId:m.id,name:m.name,dose:m.dose,at:new Date().toISOString()});save();render();toast("Toma de "+m.name+" registrada")}
+document.getElementById("medicineForm").addEventListener("submit",e=>{e.preventDefault();const med={id:Date.now(),name:document.getElementById("medName").value.trim(),dose:document.getElementById("medDose").value.trim(),time:document.getElementById("medTime").value,note:document.getElementById("medNote").value.trim()};if(!med.name||!med.dose||!med.time)return;meds.push(med);save();go("medicamentos");toast("Medicamento agregado")});
+function resetDemo(){if(!confirm("¿Restablecer los datos de ejemplo?"))return;localStorage.removeItem("medalerta.meds");localStorage.removeItem("medalerta.logs");meds=seedMeds;logs=seedLogs;render();toast("Demo restablecida")}
+let toastTimer;function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2400)}
+render();
+</script>
+</body></html>
